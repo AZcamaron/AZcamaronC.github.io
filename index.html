@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Punk Web</title>
+  <link rel="stylesheet" href="styles1.css" />
+</head>
+<body>
+  <section class="welcome-screen" id="welcome-screen" aria-label="Pantalla de bienvenida">
+    <canvas id="ascii-stage"></canvas>
+
+    <div class="welcome-overlay">
+      <p class="welcome-tag">SYSTEM READY</p>
+      <button type="button" class="welcome-btn" id="enter-btn">Entrar al sitio</button>
+    </div>
+  </section>
+
+  <!-- Contenido principal opcional debajo o tras cerrar la bienvenida -->
+   <div>
+    <main class="main-content" id="main-content">
+        <section class="banner-carousel" id="banner-carousel" aria-label="Galería destacada">
+  <div class="carousel-track" id="carousel-track">
+    <!-- Slide 1 -->
+    <article class="carousel-slide">
+      <img src="imagenes/Cyberpunk_1.jpg" alt="Descripción de la imagen 1" />
+      <div class="slide-caption">
+        <span class="slide-tag">01 / DESTACADO</span>
+        <h2>Título del Primer Banner</h2>
+        <p>Breve descripción o subtítulo sobre tu proyecto o galería.</p>
+      </div>
+    </article>
+
+    <!-- Slide 2 -->
+    <article class="carousel-slide">
+      <img src="imagenes/C_2.webp" alt="Descripción de la imagen 2" />
+      <div class="slide-caption">
+        <span class="slide-tag">02 / COLECCIÓN</span>
+        <h2>Título del Segundo Banner</h2>
+        <p>Otro mensaje breve para acompañar esta fotografía.</p>
+      </div>
+    </article>
+
+    <!-- Slide 3 -->
+    <article class="carousel-slide">
+      <img src="imagenes/C_3.jpg" alt="Descripción de la imagen 3" />
+      <div class="slide-caption">
+        <span class="slide-tag">03 / EXPLORA</span>
+        <h2>Título del Tercer Banner</h2>
+        <p>Texto opcional con llamada a la acción o detalle visual.</p>
+      </div>
+    </article>
+
+    <article class="carousel-slide">
+      <img src="imagenes/C_4.jpg" alt="Descripción de la imagen 4" />
+      <div class="slide-caption">
+        <span class="slide-tag">04 / EXPLORA</span>
+        <h2>Título del Cuarto Banner</h2>
+        <p>Texto opcional con llamada a la acción o detalle visual.</p>
+      </div>
+    </article>
+
+    <article class="carousel-slide">
+      <img src="imagenes/C_5.gif" alt="Descripción de la imagen 5" />
+      <div class="slide-caption">
+        <span class="slide-tag">05 / EXPLORA</span>
+        <h2>Talia Yang</h2>
+        <p>Texto opcional con llamada a la acción o detalle visual.</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Controles laterales -->
+  <button type="button" class="carousel-btn prev" id="carousel-prev" aria-label="Imagen anterior">&#10094;</button>
+  <button type="button" class="carousel-btn next" id="carousel-next" aria-label="Imagen siguiente">&#10095;</button>
+
+  <!-- Indicadores inferiores -->
+  <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Seleccionar diapositiva"></div>
+</section>
+
+<section class="secret-terminal" aria-label="Consola de códigos secretos">
+  <form class="terminal-form" id="secret-form" autocomplete="off">
+    <span class="terminal-prefix">SYS://</span>
+    <input
+      type="text"
+      id="secret-input"
+      class="terminal-input"
+      placeholder="Buscar ..."
+      aria-label="Código secreto"
+    />
+    <button type="submit" class="terminal-submit">EJECUTAR</button>
+  </form>
+  <p class="terminal-feedback" id="terminal-feedback">
+    Estado: En espera de comando. Escribe <code>HELP</code> para ver códigos activos.
+  </p>
+</section>
+
+<!-- Canvas superpuesto para eventos visuales (como lluvia Matrix) -->
+<canvas id="fx-overlay" aria-hidden="true"></canvas>
+      
+    </main>
+   </div>
+
+<div class="roman-video-overlay" id="roman-video-overlay" aria-hidden="true">
+  <div class="roman-video-frame">
+    <video id="roman-video" src="imagenes/Video Project 7.mp4" playsinline></video>
+    <div class="roman-scanlines"></div>
+    <div class="crt-flash-dot"></div>
+  </div>
+</div>
+  <script src="H_acii1.js"></script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+:root {
+  --bg-dark: #0d060a;
+  --panel-dark: #180b13;
+  --text-main: #ffb3d9;
+  --title-color: #ffe6f2;
+  --accent: #ff1e8a;
+  --accent-vivid: #ff4da6;
+  --accent-deep: #c80064;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #240918 0%, var(--bg-dark) 80%);
+  transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s ease;
+}
+
+.welcome-screen.is-hidden {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#ascii-stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.welcome-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 550px;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.welcome-tag {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  color: var(--accent-vivid);
+}
+
+.welcome-title {
+  color: var(--title-color);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 24px rgba(255, 30, 138, 0.45);
+}
+
+.welcome-btn {
+  margin-top: 8px;
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #14030b;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 0 14px rgba(255, 30, 138, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.welcome-btn:hover {
+  background: var(--accent-vivid);
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(255, 77, 166, 0.7);
+}
+
+.main-content {
+  min-height: 100vh;
+  padding: 64px 24px;
+  background-color: var(--bg-dark);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease 0.25s, visibility 0.6s ease 0.25s;
+}
+
+/* Se revela al entrar */
+body.is-entered .main-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+.banner-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: clamp(280px, 52vh, 520px);
+  margin: 0 auto 48px auto;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 30, 138, 0.35);
+  background-color: var(--panel-dark);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 30, 138, 0.15);
+}
+
+.carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.carousel-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Degradado inferior para que el texto siempre se lea bien sobre cualquier foto */
+.carousel-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13, 6, 10, 0.92) 0%,
+    rgba(13, 6, 10, 0.35) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.slide-caption {
+  position: absolute;
+  left: clamp(20px, 5vw, 48px);
+  right: clamp(20px, 5vw, 48px);
+  bottom: clamp(36px, 7vh, 56px);
+  z-index: 2;
+  max-width: 620px;
+}
+
+.slide-tag {
+  display: inline-block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-vivid);
+  margin-bottom: 6px;
+}
+
+.slide-caption h2 {
+  color: var(--title-color);
+  font-size: clamp(1.4rem, 3.2vw, 2.3rem);
+  margin-bottom: 6px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+.slide-caption p {
+  color: var(--text-main);
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+/* Botones Anterior / Siguiente */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 77, 166, 0.45);
+  background: rgba(24, 11, 19, 0.72);
+  color: var(--title-color);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carousel-btn:hover {
+  background: var(--accent);
+  color: #14030b;
+  box-shadow: 0 0 16px rgba(255, 30, 138, 0.65);
+}
+
+.carousel-btn.prev {
+  left: 14px;
+}
+
+.carousel-btn.next {
+  right: 14px;
+}
+
+/* Puntos indicadores */
+.carousel-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 230, 242, 0.35);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.carousel-dot.is-active {
+  width: 26px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(255, 30, 138, 0.7);
+}
+/* Oculto hasta presionar "Entrar al sitio" */
+.main-content {
+  display: none;
+  min-height: 100vh;
+  padding: 64px 24px;
+  background-color: var(--bg-dark);
+  position: relative;
+}
+
+/* Se revela con efecto glitch al entrar */
+body.is-entered .main-content {
+  display: block;
+  animation: glitchEnter 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+body.is-entered .main-content::before,
+body.is-entered .main-content::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0;
+}
+
+body.is-entered .main-content::before {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 30, 138, 0.14) 0px,
+    rgba(255, 30, 138, 0.14) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  animation: glitchScanlines 0.7s steps(2, end) forwards;
+}
+
+body.is-entered .main-content::after {
+  border-top: 2px solid var(--accent-vivid);
+  border-bottom: 2px solid var(--accent);
+  animation: glitchSlices 0.65s steps(1, end) forwards;
+}
+
+@keyframes glitchEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px) skewX(-6deg);
+    filter: hue-rotate(35deg) contrast(1.8) brightness(1.4);
+    clip-path: inset(12% 0 65% 0);
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(14px) skewX(5deg);
+    clip-path: inset(58% 0 15% 0);
+  }
+  40% {
+    transform: translateX(-10px) skewX(-3deg);
+    clip-path: inset(25% 0 38% 0);
+  }
+  60% {
+    transform: translateX(7px) skewX(2deg);
+    filter: hue-rotate(15deg) contrast(1.35) brightness(1.15);
+    clip-path: inset(5% 0 10% 0);
+  }
+  80% {
+    transform: translateX(-3px) skewX(0deg);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(0deg);
+    filter: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes glitchScanlines {
+  0% {
+    opacity: 0.9;
+    transform: translateY(-10px);
+  }
+  50% {
+    opacity: 0.65;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glitchSlices {
+  0% {
+    opacity: 0.95;
+    clip-path: inset(15% 0 70% 0);
+    transform: translateX(12px);
+  }
+  25% {
+    opacity: 0.85;
+    clip-path: inset(65% 0 12% 0);
+    transform: translateX(-14px);
+  }
+  50% {
+    opacity: 0.6;
+    clip-path: inset(35% 0 40% 0);
+    transform: translateX(8px);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translateX(0);
+  }
+}
+
+.secret-terminal {
+  max-width: 1200px;
+  margin: 0 auto 32px auto;
+  padding: 16px 20px;
+  background: var(--panel-dark);
+  border: 1px solid rgba(255, 30, 138, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(255, 30, 138, 0.08);
+}
+
+.terminal-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.terminal-prefix {
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.terminal-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 14px;
+  background: var(--bg-dark);
+  color: var(--title-color);
+  border: 1px solid rgba(255, 77, 166, 0.35);
+  border-radius: 6px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.terminal-input::placeholder {
+  color: rgba(255, 179, 217, 0.45);
+}
+
+.terminal-input:focus {
+  border-color: var(--accent-vivid);
+  box-shadow: 0 0 14px rgba(255, 30, 138, 0.45);
+}
+
+.terminal-submit {
+  padding: 10px 20px;
+  background: var(--accent);
+  color: #14030b;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.terminal-submit:hover {
+  background: var(--accent-vivid);
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(255, 77, 166, 0.65);
+}
+
+.terminal-feedback {
+  margin-top: 10px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  opacity: 0.9;
+}
+
+.terminal-feedback code {
+  color: var(--accent-vivid);
+  font-weight: 700;
+}
+
+.terminal-feedback.is-error {
+  color: #ff4d6d;
+}
+
+.terminal-feedback.is-success {
+  color: #5ef2b8;
+}
+
+/* Canvas para efectos de pantalla completa */
+#fx-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 80;
+  display: none;
+}
+
+#fx-overlay.is-active {
+  display: block;
+}
+
+/* === EVENTOS ACTIVADOS POR CÓDIGOS SECRETOS === */
+
+/* Evento 1: Sacudida de error cuando el código no existe */
+@keyframes terminalShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.secret-terminal.shake-error {
+  animation: terminalShake 0.35s ease;
+  border-color: #ff4d6d;
+}
+
+/* Evento 2: OVERLOAD (sobrecarga visual y pulso neón) */
+@keyframes overloadPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); filter: contrast(1) saturate(1); }
+  25% { transform: scale(1.015) rotate(-0.6deg); filter: contrast(1.45) saturate(1.8) brightness(1.25); }
+  50% { transform: scale(0.99) rotate(0.6deg); filter: hue-rotate(45deg) contrast(1.6) brightness(1.3); }
+  75% { transform: scale(1.01) rotate(-0.4deg); filter: contrast(1.35) saturate(1.6); }
+}
+
+body.fx-overload .main-content {
+  animation: overloadPulse 0.45s ease-in-out 5;
+}
+
+body.fx-overload .banner-carousel,
+body.fx-overload .secret-terminal {
+  box-shadow: 0 0 38px rgba(255, 30, 138, 0.85), inset 0 0 20px rgba(255, 77, 166, 0.4);
+}
+
+/* Evento 3: INVERT (modo negativo) */
+body.fx-invert {
+  filter: invert(1) hue-rotate(180deg);
+  transition: filter 0.4s ease;
+}
+
+.roman-video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background-color: rgba(13, 6, 10, 0.45);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: auto; /* Bloquea clics/interacción con la página de fondo */
+  user-select: none;
+}
+
+.roman-video-overlay.is-playing {
+  display: flex;
+}
+
+.roman-video-frame {
+  position: relative;
+  width: 70vw;
+  height: 70vh;
+  background-color: #000;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), 0 0 24px rgba(255, 30, 138, 0.45);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roman-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Líneas de escaneo CRT sutiles sobre el video */
+.roman-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  z-index: 2;
+}
+
+/* Pequeños glitches durante la reproducción del video */
+.roman-video-overlay.is-micro-glitch .roman-video-frame video {
+  animation: romanMicroGlitch 0.22s steps(1, end);
+}
+
+@keyframes romanMicroGlitch {
+  0% {
+    transform: translate(-8px, 2px) skewX(-4deg);
+    filter: hue-rotate(45deg) contrast(1.6) brightness(1.3);
+    clip-path: inset(15% 0 60% 0);
+  }
+  33% {
+    transform: translate(10px, -2px) skewX(5deg);
+    filter: hue-rotate(-50deg) saturate(2.2);
+    clip-path: inset(55% 0 20% 0);
+  }
+  66% {
+    transform: translate(-5px, 0) skewX(-2deg);
+    clip-path: inset(30% 0 45% 0);
+  }
+  100% {
+    transform: translate(0, 0) skewX(0);
+    filter: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Glitch grande al finalizar el video */
+.roman-video-overlay.is-final-glitch .roman-video-frame video {
+  animation: romanFinalGlitch 0.55s steps(1, end) forwards;
+}
+
+@keyframes romanFinalGlitch {
+  0% {
+    transform: translate(-35px, 12px) skewX(-16deg) scaleY(1.06);
+    filter: hue-rotate(90deg) contrast(2.5) brightness(1.8);
+    clip-path: inset(10% 0 70% 0);
+  }
+  25% {
+    transform: translate(38px, -10px) skewX(15deg);
+    filter: hue-rotate(-85deg) invert(0.85) contrast(2.8);
+    clip-path: inset(65% 0 8% 0);
+  }
+  50% {
+    transform: translate(-28px, -14px) skewX(-12deg);
+    filter: saturate(3) contrast(2.4) brightness(2);
+    clip-path: inset(35% 0 38% 0);
+  }
+  75% {
+    transform: translate(24px, 8px) skewX(10deg);
+    filter: hue-rotate(120deg) contrast(2.2);
+    clip-path: inset(20% 0 50% 0);
+  }
+  100% {
+    transform: translate(0, 0);
+    filter: brightness(2.5) contrast(2);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Apagado estilo televisor CRT antiguo dentro del marco del 70% */
+.roman-video-overlay.is-crt-off .roman-video-frame video {
+  animation: crtTurnOff 0.65s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.crt-flash-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 30px 15px rgba(255, 255, 255, 0.95), 0 0 60px 25px rgba(255, 30, 138, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.roman-video-overlay.is-crt-off .crt-flash-dot {
+  animation: crtCenterDot 0.65s ease-out forwards;
+}
+
+@keyframes crtTurnOff {
+  0% {
+    transform: scale(1, 1);
+    filter: brightness(2);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.05, 0.008);
+    filter: brightness(5) contrast(3);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.01, 0.008);
+    filter: brightness(8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes crtCenterDot {
+  0%, 35% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+  85% {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
